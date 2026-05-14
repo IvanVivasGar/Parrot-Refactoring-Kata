@@ -44,4 +44,33 @@
 - Pasan a ser atributos exclusivos de cada subclase. Al hacerlo, pueden eliminarse completamente de la clase base y de su constructor. Esto simplifica enormemente el diseno ya que cada clase solo contiene los datos que necesita para operar, cumpliendo el principio de responsabilidad unica.
 
 ## Modulo 3: Metricas de Exito y Retrospectiva
-(Se completara despues de la refactorizacion)
+
+### Paso 3.1 - Medir la reduccion de condicionales
+
+| Metrica | Antes | Ahora |
+| :--- | :--- | :--- |
+| **switch en clase Parrot** | 2 | **0** |
+| **case por tipo de loro en Parrot** | 6 | **0** |
+| **Campos solo usados por una subclase en Parrot** | 3 (numberOfCoconuts, voltage, isNailed) | **0** |
+| **Clases concretas por tipo** | 0 | **3** |
+| **Para anadir un cuarto loro hay que modificar** | Parrot.java (2 metodos) | **0 clases existentes** |
+
+### Paso 3.3 - Retrospectiva del equipo
+
+**- ¿En que momentos el navigator aporto mas valor? ¿En que momentos molesto?**
+El navigator aporto mayor valor al asegurar que no se realizara ningun commit si los tests no estaban en verde. Tambien fue crucial para recordar que atributos como LOAD_FACTOR y MAX_SPEED debian ser constantes en sus respectivas subclases. No resulto molesto, ya que la comunicacion permitio mantener pasos muy pequeños y seguros.
+
+**- ¿Hubo desacuerdos sobre el orden de los pasos? ¿Como los resolvisteis?**
+No hubo desacuerdos, se siguio al pie de la letra la estrategia del surfista: crear la subclase mas sencilla (EuropeanParrot), verificarla y aplicar el mismo patron a las demas, culminando en hacer la clase padre abstracta.
+
+**- ¿El timer de 15 minutos fue demasiado corto, demasiado largo, o adecuado?**
+Fue adecuado para cada etapa, permitiendo enfocarse puramente en la refactorizacion en lugar de intentar hacer cambios enormes de una sola vez.
+
+**- ¿Cuando exactamente "desaparecieron" los switch? ¿En que micro-paso fue?**
+Desaparecieron en el Micro-paso I1, cuando la clase Parrot paso a ser abstracta y los metodos getSpeed() y getCry() se declararon abstractos delegando su implementacion polimorfica a las subclases.
+
+**- ¿Hubo algun test que se pusiera en rojo inesperadamente? ¿Que revelo ese fallo?**
+No se pusieron en rojo debido a la disciplina de los micro-pasos. Al crear primero las subclases sin cambiar el comportamiento del padre (pasos J1-J3), se aseguro que la estructura estuviera lista antes de eliminar los switch.
+
+**- ¿Podrias anadir ahora un cuarto tipo de loro (DeadParrot) en menos de 5 minutos?**
+Si, absolutamente. Solo seria necesario crear una nueva clase `DeadParrot` que herede de `Parrot` e implemente `getSpeed()` y `getCry()`. No habria que tocar ninguna clase existente, cumpliendo asi con el Principio de Abierto/Cerrado (OCP) de SOLID.
